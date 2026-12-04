@@ -4,4 +4,7 @@
   <Folder Name="/src/Services/Accounts/">
     <Project Path="src/Services/Accounts/MiniBank.Accounts.Api/MiniBank.Accounts.Api.csproj" />
   </Folder>
+  <Folder Name="/src/Services/Auth/">
+    <Project Path="src/Services/Auth/MiniBank.Auth.Api/MiniBank.Auth.Api.csproj" />
+  </Folder>
 </Solution>
