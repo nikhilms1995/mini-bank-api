@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Accounts/">
+    <Project Path="src/Services/Accounts/MiniBank.Accounts.Api/MiniBank.Accounts.Api.csproj" />
+  </Folder>
+</Solution>

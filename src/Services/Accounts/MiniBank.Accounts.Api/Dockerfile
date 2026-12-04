@@ -12,19 +12,19 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["mini-bank-api/mini-bank-api.csproj", "mini-bank-api/"]
-RUN dotnet restore "./mini-bank-api/mini-bank-api.csproj"
+COPY ["src/Services/Accounts/MiniBank.Accounts.Api/MiniBank.Accounts.Api.csproj", "src/Services/Accounts/MiniBank.Accounts.Api/"]
+RUN dotnet restore "./src/Services/Accounts/MiniBank.Accounts.Api/MiniBank.Accounts.Api.csproj"
 COPY . .
-WORKDIR "/src/mini-bank-api"
-RUN dotnet build "./mini-bank-api.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/src/Services/Accounts/MiniBank.Accounts.Api"
+RUN dotnet build "./MiniBank.Accounts.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./mini-bank-api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./MiniBank.Accounts.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "mini-bank-api.dll"]
+ENTRYPOINT ["dotnet", "MiniBank.Accounts.Api.dll"]

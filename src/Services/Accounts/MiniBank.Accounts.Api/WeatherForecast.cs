@@ -1,4 +1,4 @@
-namespace mini_bank_api
+namespace MiniBank.Accounts.Api
 {
     public class WeatherForecast
     {
